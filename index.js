@@ -1,0 +1,60 @@
+
+// 1. Importar Express
+const express = require('express');
+
+// 2. Criar aplicação
+const app = express();
+
+// 3. Definir porta
+const PORT = 3000;
+
+// 4. Middleware para JSON
+app.use(express.json());
+
+// 5. Criar primeiro endpoint
+app.get('/', (req, res) => {
+    res.json({
+        mensagem: '🎉 Minha primeira API funcionando!',
+        status: 'sucesso',
+        timestamp: new Date().toISOString()
+    });
+});
+
+// 6. Endpoint de informações
+app.get('/info', (req, res) => {
+    res.json({
+        nome: 'Minha API REST',
+        versao: '1.0.0',
+        autor: 'Seu Nome'
+    });
+});
+// Retorna suas informações pessoais
+app.get('/api/me', (req, res) => {
+    res.json({
+        "nome": "Pietra Demiciano", // Vi seu nome no git config da outra foto! ;)
+        "curso": "Engenharia de Software", // Altere se for outro curso
+        "hobbies": ["programar", "jogar", "ler"],
+        "linguagens": ["JavaScript", "Python"] // Coloque as que você conhece
+    });
+});
+// Retorna a data e hora atual
+app.get('/api/data', (req, res) => {
+    res.json({
+        "dataHora": new Date().toISOString()
+    });
+});
+
+// Retorna um número aleatório
+app.get('/api/random', (req, res) => {
+    const numero = Math.floor(Math.random() * 100); 
+    
+    res.json({
+        "numeroAleatorio": numero
+    });
+});
+
+// 7. Iniciar servidor
+app.listen(PORT, () => {
+    console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
+});
+               
